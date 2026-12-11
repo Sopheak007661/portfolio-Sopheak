@@ -1,10 +1,13 @@
 import React from "react";
-
+import { useTranslation } from "react-i18next";
+import Translation from "../../../../components/ui/Tran_s/Translation";
+import {t} from 'i18next';
 
 function Favorite() {
+  const { t } = useTranslation();
   const categories = [
     [
-      "Traveling",
+       "Traveling",
       "Solve problem",
       "Researching"
     ],
@@ -38,7 +41,7 @@ function Favorite() {
               <li key={itemIdx} className="flex items-center gap-3">
                 {/* Standard Clean Bullet Point */}
                 <span className="h-2 w-2 rounded-full bg-slate-400 dark:bg-slate-400 shrink-0" />
-                <span className="text-base font-medium">{item}</span>
+                <span className="text-base font-medium">{t(`${item}`)}</span>
               </li>
             ))}
           </ul>

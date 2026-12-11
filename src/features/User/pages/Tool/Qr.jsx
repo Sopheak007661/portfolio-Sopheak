@@ -1,11 +1,15 @@
   import React from 'react';
   import { NavLink } from 'react-router-dom';
   import {useState,useEffect} from 'react'
+
   import {FaGlobe} from 'react-icons/fa';
   import { FaShapes } from 'react-icons/fa';
   import { toPng, toSvg, toJpeg } from 'html-to-image';
+
+  import { useTranslation } from 'react-i18next';
+  import {t} from 'i18next';
   
-  function Generation_Qr(){
+  function Generation_Qr({checkTranslate,setCheckTranslate}){
       const [link,setLink] = useState('');
       const [name,setName] = useState('');
       const [qrSrc,setQrSrc] = useState('');
@@ -182,13 +186,16 @@ async function Shareqr() {
   }
 }
 
+const {t} = useTranslation();
+
       return(
+
           <div className=" gap-5   flex flex-col  max-h-400 space-y-6 px-5 py-5space-y-6 py-5 ">
               
                   <div>
                       <div
                               className='text-md font-bold text-[#0088FF]  p-5'>
-                                  <NavLink to='/' className='border-b-2 border-[#0088FF] text-[12px]'> Back home</NavLink>
+                                  <NavLink to='/' className='border-b-2 border-[#0088FF] text-[12px]'>{t('Home')}</NavLink>
                           </div>
                   </div>
 
@@ -196,20 +203,20 @@ async function Shareqr() {
                     <video autoPlay loop  playsInline muted  className='w-20 h-20 rounded-full mr-2 md:mr-5 '>
                       <source src="https://cdnl.iconscout.com/lottie/premium/preview-watermark/scan-payment-animation-gif-download-10695976.mp4" />
                     </video>
-                    <h1 className=' font-bold text-xl pt-7 font-serif '>Create QR CODE</h1>
+                    <h1 className=' font-bold text-xl pt-7 font-serif '> {t('Create QR CODE')}</h1>
                  </div>
                   <div className='   grid grid-cols-1 md:grid-cols-2    p-2 gap-10 md:gap-50'>
                     <form onSubmit={Processing} className='flex flex-col justify-end​   gap-10 md:w-70'>
                           <input 
                               className='border text-center  rounded-2xl p-2 cursor-focus hover:scale-[1.1]  transition-all delay-40 '
-                              placeholder='Enter QrCode name'
+                              placeholder={`${t('Enter QrCode name')}`}
                               type="text"
                               value={name}
                               onChange={handleName}
                               />
                           <input 
                               className='border text-center rounded-2xl p-2 cursor-focus hover:scale-[1.1]  transition-all delay-40 '
-                              placeholder='Enter your link'
+                              placeholder={`${t('Enter your link')}`}
                               type="text"
                               value={link}
                               onChange={handleLink}
@@ -220,39 +227,39 @@ async function Shareqr() {
                                   onChange={handleFile}
                                   className={`border ${active?"hidden":"hidden"}  p-5 hover:scale-[1.1]  transition-all delay-40 `}
                               />
-                              <p className='relative top-2'>Upload logo</p>
+                              <p className='relative top-2'>{t('Upload logo')}</p>
                               <img src="https://i.ibb.co/1G4sJ0H9/images.webp" alt="" className='w-10 rounded-full' />
                               <img src={file} alt="" className={`${active?"h-20":"h-20 "}`}/>
                           </label>  
                                   
-                          <button type='submit' className='p-2 w-50 self-center text-white bg-blue-500 text-xl font-bold rounded-xl transition-all delay-50 hover:scale-[1.1] active:scale-[0.9] hover:opacity-90 cursor-pointer'>Create</button>
+                          <button type='submit' className='p-2 w-50 self-center text-white bg-blue-500 text-xl font-bold rounded-xl transition-all delay-50 hover:scale-[1.1] active:scale-[0.9] hover:opacity-90 cursor-pointer'>{t('Create')}</button>
                       </form>
                       <div className={` flex flex-col items-center justify-center gap-2   `}>
-                             <div className={`  border border-gray-400 flex flex-col items-center justify-center px-3 md:pb-10 pb-5 md:px-10 shadow-xl shadow-black/50 ${active?"bg-white":"none"}`} id="qrTarget">
-                                <b className={` font-serif ${active?"text-black ":"none"}relative text-2xl ${file?"top-10":"py-5"}`}>{name}</b>
-                                <img src={active?file:"https://i.ibb.co/xqd76Sg0/initial-monogram-letter-qr-logo-design-vector-template-black-letter-qr-letter-logo-design-2-B3-HT6-M.webp"} alt="" className={`w-15 h-15  relative top-40 md:top-25 lg:top-40 sm:top-40  ${activeFile?"flex":"hidden"} bg-white`}  />
+                             <div className={`  flex flex-col items-center justify-center px-3 md:pb-10 pb-5 md:px-10 ${active?"bg-white":"none"}`} id="qrTarget">
+                                <p className={` font-serif ${active?"text-black ":"none"}relative text-2xl ${file?"top-10":"py-5"}`}>{name}</p>
+                                <img src={active?file:"https://i.ibb.co/xqd76Sg0/initial-monogram-letter-qr-logo-design-vector-template-black-letter-qr-letter-logo-design-2-B3-HT6-M.webp"} alt="" className={`w-15 h-15  relative top-40 md:top-25 lg:top-40 sm:top-40 rounded-full  ${activeFile?"flex":"hidden"} bg-white`}  />
                                 <img src={active?qrSrc:"https://i.ibb.co/7JPdQkfR/qr-code-icon-qr-code-scanning-icon-564974-1321.webp"} alt="qrcode" className={active?"w-60  opacity-100":"w-60  opacity-20 "} />
                                 <div className='flex flex-col pt-5 text-lg items-center '>
                                     <span className='flex gap-2 justify-center font-medium'>
-                                        {/* <FaGlobe/> */}
-                                        {active?"":<a href={link} target='_blank' className={` ${active?"text-black ":"none"}  relative -top-1  hover:text-blue-500 hover:underline `}> {link} </a>}
+                                        <FaGlobe/>
+                                        {active?<a href={link} target='_blank' className={` ${active?"text-black ":"none"}  relative -top-1  hover:text-blue-500 hover:underline `}> {link} </a>:""}
                                     </span>
-                                    <p className='font-light font-serif opacity-50'>{active?"":"QrCode here..."}</p>
+                                    <p className='font-light font-serif opacity-50'>{active?"":`${t('Qr Code here...')}`}</p>
                                 </div>
                              </div>
                               <div>
                                 <div className={`${active?"flex":"hidden"} font-bold py-5 justify-center`}>
-                                    <label htmlFor="fileType" className='pr-2 text-xl '>choose file type : </label>
-                                    <select name="file" id="fileType" className='border   px-2  hover:text-blue-500 border-gray-900 cursor-pointer w-30  ' 
+                                    <label htmlFor="fileType" className='pr-2 text-xl '> {t('Choose file type : ')}</label>
+                                    <select name="file" id="fileType" className='border   px-2  hover:text-blue-500 border-dashed p-2 cursor-pointer w-30  ' 
                                         onChange={handleType} value={type}>
-                                          <option value="png">png</option>    
                                         <option  value="jpg" >jpg</option>
+                                        <option value="png">png</option>    
                                         <option  value="jpeg" >jpeg</option>
                                         <option  value="webp" >webp</option>
                                         <option  value="svg">svg</option>
                                     </select> 
                                 </div>
-                                <button className={`${active?"flex":"hidden"}  p-2  justify-center w-full text-white bg-blue-500 text-xl font-bold rounded-xl transition-all delay-50 hover:scale-[1.1] active:scale-[0.9] hover:opacity-90 cursor-pointer mb-5`} onClick={handleDownload}><p>{loadDownload?"Loading...":"Download"}</p></button>
+                                <button className={`${active?"flex":"hidden"}  p-2  justify-center w-full text-white bg-blue-500 text-xl font-bold rounded-xl transition-all delay-50 hover:scale-[1.1] active:scale-[0.9] hover:opacity-90 cursor-pointer mb-5`} onClick={handleDownload}><p>{loadDownload?`${t('Loading...')}}`: `${t('Download')}`}</p></button>
                                 {/* <button className={`${active?"flex":"hidden"}  p-2  justify-center w-full text-white bg-blue-500 text-xl font-bold rounded-xl transition-all delay-50 hover:scale-[1.1] active:scale-[0.9] hover:opacity-90 cursor-pointer`} onClick={Shareqr}><p>{loadShare?"Loading...":"Share"}</p></button> */}
                             </div>
                       </div>

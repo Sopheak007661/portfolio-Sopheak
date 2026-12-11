@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import {Routes,Route} from 'react-router-dom'
 
 
@@ -33,6 +33,7 @@ import Tool_convert_photo_pdf from '../../features/User/pages/Tool/Convert_photo
 import Tool_converter_pdf_word from '../../features/User/pages/Tool/convert_pdf_word'
 
 
+
 function Boder({checking,setCheck}){
     return(
          <div className="border-b border-gray-200 px-5 flex justify-center ">     
@@ -41,6 +42,7 @@ function Boder({checking,setCheck}){
 
 
                         <Route path='/' element={<Home checking={checking} setCheck={setCheck}/>} />
+                        
                         <Route  path='/toolqrcode' element={<Tool_qr/>}/>
                         <Route  path='/toolscanqrcode' element={<Tool_scanqrcode/>}/>
                         <Route  path='/toolconverter_photo_pdf' element={<Tool_convert_photo_pdf/>}/>
