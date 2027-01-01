@@ -21,7 +21,7 @@ function About({checkTranslate,setCheckTranslate}){
                     className='text-md font-bold text-[#0088FF]  p-5 self-start'>
                         <NavLink to='/' className='border-b-1 border-[#0088FF] text-[12px]'>{t("Home")}</NavLink>
                 </div>
-                <div className='flex flex-col gap-10 '>
+                <div className='flex flex-col gap-10  '>
                     <div>
                         <h1 className='text-4xl md:text-6xl font-bold leading-tight text-center md:text-left '>
                             {t("Phy Sopheak")} <br />
@@ -30,7 +30,7 @@ function About({checkTranslate,setCheckTranslate}){
                             </span>
                         </h1>
                     </div>
-                    <div className='flex flex-col sm:flex-row   gap-20'>
+                    <div className='flex flex-col sm:flex-row   gap-10 md:50'>
 
                        <div className='flex  gap-5 md:gap-1  justify-center md:justify-start'>
                             <img src="https://img.icons8.com/?size=100&id=20909&format=png&color=000000" alt="#Html" className="md:w-16  md:h-16 w-9 h-9 rounded-full " />
@@ -42,11 +42,11 @@ function About({checkTranslate,setCheckTranslate}){
                             <img src="https://img.icons8.com/?size=100&id=38561&format=png&color=000000" alt="#ProgreSql" className="md:w-16  md:h-16 w-9 h-9  rounded-full " />
 
                        </div>
-                       <div >
+                       <div  >
                             <div className='text-center'>
                                 <h1 className="text-xl font-bold p-5">{t("Follow me")}</h1>
                             </div>
-                            <div className='flex flex-row gap-1 lg:justify-center '>
+                            <div className='flex flex-row gap-1 md:justify-center md:gap-5'>
                                 <a href="https://web.facebook.com/phy.sopheak.543912" target="_blank" >
                                     <img src="https://img.icons8.com/?size=100&id=118497&format=png&color=000000" alt="#facebook" className="md:w-16  md:h-16 w-12 h-12 rounded-full " />
                                 </a>
@@ -68,52 +68,53 @@ function About({checkTranslate,setCheckTranslate}){
                             {t("My project")}
                         </NavLink>
                     </div>
-                </div>
-               <div className='p-3 md:text-[15px] text-[12px]  '>
-                     <nav className='flex flex-wrap gap-1 md:gap-2 '>
-                        <NavLink
-                            to="/about/" 
-                            style={ActiveLink}
-                            className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-normal  hover:bg-black/20 active:scale-[0.9] `} 
-                            > {t("Profile")}
-                            </NavLink>
-                        <NavLink
-                            to="/about/skill" 
-                            style={ActiveLink}
-                            className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold  hover:bg-black/20 active:scale-[0.9]hover:bg-black/20 active:scale-[0.9]  `} 
-                            >{t("Skill")}
+                
+                <div className='p-3 md:text-[15px] text-[12px] '>
+                        <nav className='flex flex-wrap gap-1 md:gap-2 '>
+                            <NavLink
+                                to="/about/" 
+                                style={ActiveLink}
+                                className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-normal  hover:bg-black/20 active:scale-[0.9] `} 
+                                > {t("Profile")}
                                 </NavLink>
-                        <NavLink 
-                            to="/about/education"
-                             style={ActiveLink}
-                            className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold hover:bg-black/20 active:scale-[0.9] hover:bg-black/20 active:scale-[0.9]  `} 
-                            >{t("Education")}
-                            </NavLink>
-                        {/* <NavLink 
-                            // to="/about/experience" 
-                            //  style={ActiveLink}
-                            className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold  hover:bg-black/20 active:scale-[0.9] hover:bg-black/20 active:scale-[0.9]  `} 
-                            >{t("Experience")}
-                            </NavLink> */}
-                        <NavLink to="/about/favorite"
-                         style={ActiveLink}
-                            className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold  hover:bg-black/20 active:scale-[0.9] `} 
-                            >{t("Favorite")}
-                            </NavLink>
-                        {/* <NavLink t
-                            // to="/about/reference"
-                            // style={ActiveLink}
-                            className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold hover:bg-black/20 active:scale-[0.9] `} 
-                            >{t("Reference")}
-                            </NavLink> */}
-                        <NavLink to="/about/contact"
+                            <NavLink
+                                to="/about/skill" 
+                                style={ActiveLink}
+                                className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold  hover:bg-black/20 active:scale-[0.9]hover:bg-black/20 active:scale-[0.9]  `} 
+                                >{t("Skill")}
+                                    </NavLink>
+                            <NavLink 
+                                to="/about/education"
+                                style={ActiveLink}
+                                className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold hover:bg-black/20 active:scale-[0.9] hover:bg-black/20 active:scale-[0.9]  `} 
+                                >{t("Education")}
+                                </NavLink>
+                            {/* <NavLink 
+                                // to="/about/experience" 
+                                //  style={ActiveLink}
+                                className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold  hover:bg-black/20 active:scale-[0.9] hover:bg-black/20 active:scale-[0.9]  `} 
+                                >{t("Experience")}
+                                </NavLink> */}
+                            <NavLink to="/about/favorite"
                             style={ActiveLink}
-                            className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold hover:bg-black/20 active:scale-[0.9]  `} 
-                            >{t("Contact")}
-                            </NavLink>
-                        <Outlet />
-                    </nav>
-               </div>
+                                className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold  hover:bg-black/20 active:scale-[0.9] `} 
+                                >{t("Favorite")}
+                                </NavLink>
+                            {/* <NavLink t
+                                // to="/about/reference"
+                                // style={ActiveLink}
+                                className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold hover:bg-black/20 active:scale-[0.9] `} 
+                                >{t("Reference")}
+                                </NavLink> */}
+                            <NavLink to="/about/contact"
+                                style={ActiveLink}
+                                className={` shadow-[0_5px_5px_gray] rounded-full px-5 py-2 text-center font-bold hover:bg-black/20 active:scale-[0.9]  `} 
+                                >{t("Contact")}
+                                </NavLink>
+                            <Outlet />
+                        </nav>
+                </div>
+            </div>
                
             </div>
     )
