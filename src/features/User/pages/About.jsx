@@ -46,7 +46,7 @@ function About({checkTranslate,setCheckTranslate}){
                             <div className='text-center'>
                                 <h1 className="text-xl font-bold p-5">{t("Follow me")}</h1>
                             </div>
-                            <div className='flex flex-row gap-1 md:justify-center md:gap-5'>
+                            <div className='flex flex-row gap-1 justify-center md:gap-5'>
                                 <a href="https://web.facebook.com/phy.sopheak.543912" target="_blank" >
                                     <img src="https://img.icons8.com/?size=100&id=118497&format=png&color=000000" alt="#facebook" className="md:w-16  md:h-16 w-12 h-12 rounded-full " />
                                 </a>
