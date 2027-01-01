@@ -97,13 +97,13 @@ function Header({ checking, setCheck }) {
           >
             {t("Project")}
           </NavLink>
-          <NavLink
+          {/* <NavLink
             to="/service"
             style={Active}
             className={`hover:bg-blue-100 active:scale-[1.1] opacity-90 hover:opacity-100 hover:underline hover:text-[#0286F9] hover:underline-[#0286F9]`}
           >
             {t("Service")}
-          </NavLink>
+          </NavLink> */}
           <NavLink
             to="/team"
             style={Active}

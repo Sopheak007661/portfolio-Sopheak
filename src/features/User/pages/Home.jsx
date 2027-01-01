@@ -49,9 +49,9 @@ function Home({checking,setCheck , checkTranslate,setCheckTranslate}){
                     </div>
                     
                     <div className="flex gap-4 justify-center md:justify-start">
-                        <button className="px-6 py-3 border border-blue-600  bg-[#0088FF] text-white   cursor-pointer   hover:scale-[1.1] active:scale-[0.9]  ">
+                        {/* <button className="px-6 py-3 border border-blue-600  bg-[#0088FF] text-white   cursor-pointer   hover:scale-[1.1] active:scale-[0.9]  ">
                             {t("Say Hello")}
-                        </button>
+                        </button> */}
                         <button className="">
                            <Link to='/login' className="cursor-pointer px-6 py-3 text-white  border border-blue-600   bg-[#0088FF]  hover:scale-[1.1] active:scale-[0.9] ">{t("Login")}</Link>
                         </button>
@@ -77,7 +77,7 @@ function Home({checking,setCheck , checkTranslate,setCheckTranslate}){
             </div>
 
             <div className=" space-y-24 pt-10  ">
-                <div className="space-y-6 shadow-md  ">
+                <div className="space-y-6 shadow-md">
                     <h1 className="p-2   text-xl font-bold flex justify-center bg-gradient-to-r gap-2 from-[#0088FF] to-[#c3cdd6] w-full"><b className='text-blue-600'>{t("Tools")}</b>  {t("for use")}</h1>
                         <div className=' grid grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-10  pt-10 pb-5 px-2 '>
                             
@@ -138,7 +138,7 @@ function Home({checking,setCheck , checkTranslate,setCheckTranslate}){
                         </div>
                 </div>
 
-                <div className="space-y-10 shadow-md  ">
+                {/* <div className="space-y-10 shadow-md  ">
                         <div >
                             <h1 className="p-2   text-xl font-bold flex justify-center bg-gradient-to-r gap-2 from-[#0088FF] to-[#c3cdd6] w-full"><b className='text-blue-600'>{t("Our service")}</b>! {t("Hire me now")}</h1>
                         </div>
@@ -148,7 +148,7 @@ function Home({checking,setCheck , checkTranslate,setCheckTranslate}){
                                 <p className=' text-center'>{t("Website")}</p>
                                 <a href="#" className="text-blue-800 font-bold  px-5 flex items-center gap-2 hover:scale-[1.1] active:scale-[0.9] cursor-pointer hover:text-blue-400">
                                     <p className="underline">{t("See more")}</p>
-                                    {/* <FaArrowRight/> */}
+                                    <FaArrowRight/>
                                 </a>
                             </div>
                         </div>
@@ -158,7 +158,7 @@ function Home({checking,setCheck , checkTranslate,setCheckTranslate}){
                                 <FaTelegram />
                             </button>
                         </div>
-                </div>
+                </div> */}
 
                 <div className="space-y-8 shadow-md ">
                     <h1 className="p-2   text-xl font-bold flex justify-center bg-gradient-to-r gap-2 from-[#0088FF] to-[#c3cdd6] w-full"> <b className=''>{t("My Team")}</b></h1>

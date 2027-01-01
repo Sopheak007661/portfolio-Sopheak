@@ -103,12 +103,12 @@ const resources = {
       
 
       // Project page
-      "Latest Projects":"គម្រោងថ្មីៗ",
+      "Latest Projects":"Latest Projects",
 
       // Service page
-      "Our service":"សេវាកម្មរបស់យើង",
-      "Design Graphic":"រចនាផ្នែកក្រាហ្វិក",
-      "Build Website App":"បង្កើតកម្មវិធីវេបសាយ",
+      "Our service":"Our service",
+      "Design Graphic":"Design Graphic",
+      "Build Website App":"Build Website App",
 
 
       // Qr page

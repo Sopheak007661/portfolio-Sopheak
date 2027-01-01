@@ -6,7 +6,7 @@ import {t} from 'i18next';
 function Profile(){
     const {t} = useTranslation();
     return(
-        <div className="w-full flex items-center sm:items-center flex-col  pt-5 ">
+        <div className="w-full grid grid-cols-1 md:grid-cols-2   items-start   pt-5 ">
         
             <div >
                 <h1 className="font-bold text-2xl flex items-end">
